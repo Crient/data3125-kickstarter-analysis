@@ -9,6 +9,18 @@ in ten [Web Robots Kickstarter snapshots](https://webrobots.io/kickstarter-datas
 from January–October 2026. It combines descriptive comparisons with a small,
 reproducible five-input prediction demo inside a notebook.
 
+## Final report
+
+- [Final report (PDF)](reports/DATA3125_Kickstarter_Final_Report.pdf)
+- [Final report (Word)](reports/DATA3125_Kickstarter_Final_Report.docx)
+
+Both exports contain the four-page DATA3125 report, with three figures and
+two tables. Their results were cross-checked against the executed notebooks,
+`data/analysis_summary.json`, `data/model_evaluation.json`, and
+`data/cohort_audit.json`. The report cites analysis commit
+[`f2a9121`](https://github.com/Crient/data3125-kickstarter-analysis/commit/f2a9121804ceaeb81486fdf0bc0dc2ced5aa131e);
+the dataset, models, and results remain unchanged in this submission.
+
 ## Research questions
 
 1. How do success rates differ by category and country?
@@ -122,7 +134,10 @@ data/
   prediction_smoke_checks.json
   verification.json
 visualizations/                   # six exported report figures
-reports/.gitkeep                  # Word/PDF report is the next phase
+reports/
+  .gitkeep
+  DATA3125_Kickstarter_Final_Report.pdf
+  DATA3125_Kickstarter_Final_Report.docx
 ```
 
 The four submission folders are `code`, `data`, `visualizations`, and `reports`.
@@ -233,7 +248,7 @@ Recheck with the commands above. Notebook execution timestamps can change on a
 rerun; dataset, metrics, and figure contents should remain reproducible in the
 pinned environment.
 
-## Exported figures and report handoff
+## Exported figures and report sources
 
 All six PNGs are generated in the analysis notebook at 180 dpi, with readable
 labels and rates/sample sizes where appropriate:
@@ -249,9 +264,10 @@ labels and rates/sample sizes where appropriate:
 `data/model_evaluation.json` contains both splits' full metrics and confusion
 matrices; `data/cohort_audit.json` documents raw counts and outcome timestamps;
 `data/verification.json` records checks and artifact hashes. These files and
-the executed notebooks are the source for the final written report.
+the executed notebooks are the source for the completed written report linked
+above. The report discusses sampling, cutoff, small-subgroup, calendar-boundary,
+retrospective-feature, and missed-failure limitations.
 
-The **written Word document and PDF are intentionally next**. `reports/`
-remains reserved for them. Carry the sampling, cutoff, small-subgroup,
-calendar-boundary, retrospective-feature, and missed-failure limitations into
-that report, and identify the exact Git commit used for its results.
+The repository contains the submission files. Upload the required report and
+any other required project files or repository link through the course portal;
+pushing to GitHub does not submit the coursework.
