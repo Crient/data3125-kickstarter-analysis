@@ -15,11 +15,13 @@ reproducible five-input prediction demo inside a notebook.
 - [Final report (Word)](reports/DATA3125_Kickstarter_Final_Report.docx)
 
 Both exports contain the four-page DATA3125 report, with three figures and
-two tables. Their results were cross-checked against the executed notebooks,
-`data/analysis_summary.json`, `data/model_evaluation.json`, and
-`data/cohort_audit.json`. The report cites analysis commit
-[`f2a9121`](https://github.com/Crient/data3125-kickstarter-analysis/commit/f2a9121804ceaeb81486fdf0bc0dc2ced5aa131e);
-the dataset, models, and results remain unchanged in this submission.
+three native tables, an abstract, five keywords, and six numbered IEEE-style
+references. The layout follows the professor’s Word template, with A4 pages,
+Times New Roman, and a two-column body. Their results were cross-checked
+against the executed notebooks, `data/analysis_summary.json`,
+`data/model_evaluation.json`, and
+`data/cohort_audit.json`. The report cites the stable public repository URL.
+The dataset, model settings, and scientific results remain unchanged.
 
 ## Research questions
 
@@ -48,7 +50,7 @@ the dataset, models, and results remain unchanged in this submission.
   The October 1 deadline/outcome cutoff excludes later-finishing campaigns,
   so this is not the full month's success rate.
 
-![Observed duration comparison across funding ranges](visualizations/05_duration_comparison_by_goal.png)
+![Observed duration comparison across funding ranges](graph/05_duration_comparison_by_goal.png)
 
 ### Final model comparison
 
@@ -108,6 +110,11 @@ unchanged since launch.
 Web Robots scrapes are an uneven observed cohort, not a random sample of all
 Kickstarter launches. Raw snapshot coverage varies; eligibility selects
 finished outcomes near the cutoff; the binary target omits other states.
+There are **762 retained durations over 60 days**. These source-derived
+values remain in the fixed cohort and the over-60-day duration group. They
+need checking against individual source records before deciding whether to
+correct or exclude them. No cap or silent filtering is applied.
+
 Use rates as benchmarks, not guarantees or causal recommendations. Raw data
 attribution remains with Web Robots and the underlying Kickstarter records;
 `sources.json` records the exact archive URLs and integrity metadata.
@@ -118,12 +125,13 @@ attribution remains with Web Robots and the underlying Kickstarter records;
 README.md
 requirements.txt
 sources.json
-code/
+codes/
   01_data_prep.ipynb
   02_analysis_and_prediction.ipynb
   kickstarter.py                 # validation, five-input models, scoring
   run_notebook.py                # execute using the active Python environment
   verify_project.py              # verify saved outputs and report artifacts
+  make_report_figures.py         # three publication-size report exports
   scripts/download_snapshots.py
   tests/test_project.py
 data/
@@ -133,14 +141,32 @@ data/
   model_evaluation.json
   prediction_smoke_checks.json
   verification.json
-visualizations/                   # six exported report figures
+  raw_snapshot_example_2026_01.csv
+  raw_snapshot_example_2026_01.json
+graph/                            # six notebook charts + three report exports
+  01_success_by_category.png
+  02_success_by_country.png
+  03_success_by_funding_goal.png
+  04_success_by_duration.png
+  05_duration_comparison_by_goal.png
+  06_success_by_launch_month_and_year.png
+  report_01_category.png
+  report_02_duration.png
+  report_03_month.png
 reports/
   .gitkeep
   DATA3125_Kickstarter_Final_Report.pdf
   DATA3125_Kickstarter_Final_Report.docx
 ```
 
-The four submission folders are `code`, `data`, `visualizations`, and `reports`.
+The four submission folders are `codes`, `data`, `graph`, and `reports`.
+The 25-row raw example in `data/raw_snapshot_example_2026_01.csv` retains
+the ten fields consumed by preparation, with original values and empty fields.
+Its JSON companion records the exact January archive URL, CSV member,
+1-based source row numbers, selection rule, and SHA-256. It illustrates raw
+format and several states/currencies; it is not a representative statistical
+sample or a replacement for the full cleaned CSV.
+
 Original ZIPs remain in ignored `raw_snapshots/` beside these folders. Virtual
 environments, notebook checkpoints, editor settings, caches, and original
 local backups under `.cache/pre-finalization/` are excluded from Git.
@@ -162,21 +188,27 @@ python -m pip install -r requirements.txt
 ### Quick path: run the analysis from the committed CSV
 
 ```bash
-python code/run_notebook.py analysis
-python -m unittest discover -s code/tests -v
-python code/verify_project.py
+python codes/run_notebook.py analysis
+python -m unittest discover -s codes/tests -v
+python codes/verify_project.py
+python -m pip check
 ```
 
 The runner executes the notebook top to bottom with the current environment's
 Python, project root as working directory, and a temporary kernelspec. It
 saves readable notebook outputs, six PNGs, analysis tables, metrics, and demo
 smoke checks. It does not require the raw archives. `verify_project.py` checks
-both committed executed notebooks, the CSV, all six figures, and the saved
-raw-rebuild audit; it does not itself reread raw data.
+both executed notebooks, the CSV, the six notebook charts, three report
+figures, both report files, the saved raw-rebuild audit, and local README links.
+When the January archive is present, it also checks the raw example against
+its source rows. It does not repeat the complete raw-data rebuild.
 
-Alternatively, open `code/02_analysis_and_prediction.ipynb` in VS Code, select
+Alternatively, open `codes/02_analysis_and_prediction.ipynb` in VS Code, select
 this project's `.venv` Python/Jupyter kernel, and **Run All**. Notebook paths
-work when launched from the project root or `code/`.
+work when launched from the project root or `codes/`. To verify the latter
+with a restarted kernel, run `python codes/run_notebook.py analysis --working-dir notebook`
+from the root, or `python run_notebook.py analysis --working-dir notebook`
+from `codes/`.
 
 ### Rebuild the cleaned CSV from the original archives
 
@@ -184,14 +216,14 @@ This separate path needs approximately **3.1 GB of compressed raw ZIPs** and
 more RAM/time than the analysis-only path. Keep the archives intact.
 
 ```bash
-python code/scripts/download_snapshots.py all
-python code/run_notebook.py prep
-python code/run_notebook.py analysis
-python code/verify_project.py
+python codes/scripts/download_snapshots.py all
+python codes/run_notebook.py prep
+python codes/run_notebook.py analysis
+python codes/verify_project.py
 ```
 
 The downloader validates byte sizes and CSV part counts, reusing existing
-valid ZIPs. Run `python code/scripts/download_snapshots.py 2026-01` for January
+valid ZIPs. Run `python codes/scripts/download_snapshots.py 2026-01` for January
 only. The prep notebook reads all ten and compares the rebuilt export to any
 existing CSV **by campaign ID, outcome, timestamps, and all five model
 features** before replacing it; mismatches stop execution. Floating-point
@@ -235,8 +267,14 @@ evidence. The notebook cell is the interface; no website or service is needed.
 - Rebuilt from all ten original archives: **the CSV is byte-for-byte identical**
   to the verified baseline (63,075 campaigns; no changed outcomes or features).
 - Executed **12 prep code cells and 13 analysis code cells**, with no saved errors.
+- Repeated the analysis independently without raw archives, using a restarted
+  kernel with `codes/` as its working directory. Summaries, metrics, demo
+  checks, and all six notebook charts match the main run.
 - Installed pinned dependencies in a new environment, ran the CSV-only analysis,
   passed all **8 regression tests**, and checked dependency consistency.
+- Opened all four report pages in Microsoft Word Print Layout and checked the
+  professor's original template. Visually checked all four supplied PDF pages;
+  the report retains three native tables, three figures, and six references.
 - Visually reviewed all **six exported figures**, including literal dollar-sign
   labels, the shared 0–100% duration comparison, and timing-cutoff notes.
 - Verified default/modified predictions, invalid-input rejection, and explicit
@@ -250,15 +288,32 @@ pinned environment.
 
 ## Exported figures and report sources
 
-All six PNGs are generated in the analysis notebook at 180 dpi, with readable
+The six notebook PNGs are generated in the analysis notebook at 180 dpi, with readable
 labels and rates/sample sizes where appropriate:
 
-1. [01_success_by_category.png](visualizations/01_success_by_category.png)
-2. [02_success_by_country.png](visualizations/02_success_by_country.png)
-3. [03_success_by_funding_goal.png](visualizations/03_success_by_funding_goal.png)
-4. [04_success_by_duration.png](visualizations/04_success_by_duration.png)
-5. [05_duration_comparison_by_goal.png](visualizations/05_duration_comparison_by_goal.png)
-6. [06_success_by_launch_month_and_year.png](visualizations/06_success_by_launch_month_and_year.png)
+1. [01_success_by_category.png](graph/01_success_by_category.png)
+2. [02_success_by_country.png](graph/02_success_by_country.png)
+3. [03_success_by_funding_goal.png](graph/03_success_by_funding_goal.png)
+4. [04_success_by_duration.png](graph/04_success_by_duration.png)
+5. [05_duration_comparison_by_goal.png](graph/05_duration_comparison_by_goal.png)
+6. [06_success_by_launch_month_and_year.png](graph/06_success_by_launch_month_and_year.png)
+
+Three separate **400-dpi, column-sized Times New Roman** figures match the
+written report: `graph/report_01_category.png`, `graph/report_02_duration.png`,
+and `graph/report_03_month.png`. They are direct Matplotlib exports. Regenerate
+them from the saved summaries without fitting models:
+
+```bash
+python codes/make_report_figures.py
+```
+
+The default data/output paths resolve from the script location, so this also
+works as `python make_report_figures.py` inside `codes/`. Times New Roman must
+be installed; if needed pass `--font-dir /path/to/fonts`. The script stops
+if the required font is unavailable rather than substituting another font.
+These report figures are separate from the six notebook charts above.
+Font rendering can vary across operating systems; the supplied report exports
+remain the authoritative copies used in the Word/PDF report.
 
 `data/analysis_summary.json` contains chart-source counts/rates;
 `data/model_evaluation.json` contains both splits' full metrics and confusion
@@ -268,6 +323,9 @@ the executed notebooks are the source for the completed written report linked
 above. The report discusses sampling, cutoff, small-subgroup, calendar-boundary,
 retrospective-feature, and missed-failure limitations.
 
-The repository contains the submission files. Upload the required report and
-any other required project files or repository link through the course portal;
-pushing to GitHub does not submit the coursework.
+Submit the public repository URL
+**https://github.com/Crient/data3125-kickstarter-analysis** in Brightspace’s
+**GitHub link** assignment by **December 6, 2026 at 11:59 PM**. The complete
+repository is due **December 13, 2026 at 11:59 PM**. The professor uses the
+previously submitted link for final grading, so keep the repository name and
+URL stable. A GitHub push or an email does not submit the Brightspace assignment.

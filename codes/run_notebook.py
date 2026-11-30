@@ -10,8 +10,11 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('notebook', choices=['analysis', 'prep'])
+parser.add_argument('--working-dir', choices=['root', 'notebook'], default='root',
+                    help='kernel working directory (default: project root)')
 args = parser.parse_args()
-path = ROOT/'code'/('02_analysis_and_prediction.ipynb' if args.notebook == 'analysis' else '01_data_prep.ipynb')
+path = ROOT/'codes'/('02_analysis_and_prediction.ipynb' if args.notebook == 'analysis' else '01_data_prep.ipynb')
+working_dir = ROOT if args.working_dir == 'root' else path.parent
 notebook = nbformat.read(path, as_version=4)
 # A temporary kernelspec ensures the notebook uses this exact venv, not a global
 # kernel with a similar display name. Nothing is installed in the user's home.
@@ -29,7 +32,7 @@ with TemporaryDirectory(prefix='kickstarter-kernel-') as directory:
     try:
         NotebookClient(notebook, timeout=1800, km=kernel,
                        on_cell_start=lambda cell, cell_index: print(f'Cell {cell_index+1}/{len(notebook.cells)}: {cell.cell_type}', flush=True),
-                       resources={'metadata':{'path':str(ROOT)}}).execute()
+                       resources={'metadata':{'path':str(working_dir)}}).execute()
     finally:
         nbformat.write(notebook, path)
         if kernel.has_kernel:

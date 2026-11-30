@@ -21,6 +21,7 @@ GOAL_LABELS = ['Under $1,000', '$1,000–<$5,000', '$5,000–<$10,000', '$10,000
 DURATION_BINS = [0, 14, 30, 45, 60, float('inf')]
 DURATION_LABELS = ['Up to 14 days', '>14–30 days', '>30–45 days', '>45–60 days', '>60 days']
 FIGURES = ['01_success_by_category.png', '02_success_by_country.png', '03_success_by_funding_goal.png', '04_success_by_duration.png', '05_duration_comparison_by_goal.png', '06_success_by_launch_month_and_year.png']
+REPORT_FIGURES = ['report_01_category.png', 'report_02_duration.png', 'report_03_month.png']
 
 
 def validate_cleaned(frame):

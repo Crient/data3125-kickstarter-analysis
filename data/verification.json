@@ -14,15 +14,26 @@
     }
   },
   "figure_count": 6,
+  "report_figure_count": 3,
+  "report_pages": 4,
+  "report_native_tables": 3,
+  "retained_durations_over_60_days": 762,
+  "raw_example_rows": 25,
   "metrics_match_prior_review": true,
   "prediction_cases_passed": 4,
   "sha256": {
     "data/kickstarter_cleaned_2024_2026.csv": "b6c852abfce2d0dced78816e348edc59b3b919485f0401e123d7764a77fb3e2e",
-    "visualizations/01_success_by_category.png": "baefebf1b6b8ff07034eab95ced27b5b159c0a876d705ec305b6abda3243b23f",
-    "visualizations/02_success_by_country.png": "86c081d4e6a06310bf313ee1d96eb5327594e307ebb40ae83b3742535b6182ed",
-    "visualizations/03_success_by_funding_goal.png": "90db3c95baff820ad319c4f49e047f288a7c35f39d4b4dd48ed516489ad8328e",
-    "visualizations/04_success_by_duration.png": "1fac90601d0f604269ebe01d6e4ef1756b25bd3336026b8dd8ab3e419d4248bf",
-    "visualizations/05_duration_comparison_by_goal.png": "9b7462e2939a8bde36ae97b4a49f79441090fdb21b481e8e4cb9b51253b69a2d",
-    "visualizations/06_success_by_launch_month_and_year.png": "2210fd3bb8325f959739b027f92edf1bcb76ce4a3abd44a30cb5a0c4874d889d"
+    "graph/01_success_by_category.png": "baefebf1b6b8ff07034eab95ced27b5b159c0a876d705ec305b6abda3243b23f",
+    "graph/02_success_by_country.png": "86c081d4e6a06310bf313ee1d96eb5327594e307ebb40ae83b3742535b6182ed",
+    "graph/03_success_by_funding_goal.png": "90db3c95baff820ad319c4f49e047f288a7c35f39d4b4dd48ed516489ad8328e",
+    "graph/04_success_by_duration.png": "1fac90601d0f604269ebe01d6e4ef1756b25bd3336026b8dd8ab3e419d4248bf",
+    "graph/05_duration_comparison_by_goal.png": "9b7462e2939a8bde36ae97b4a49f79441090fdb21b481e8e4cb9b51253b69a2d",
+    "graph/06_success_by_launch_month_and_year.png": "2210fd3bb8325f959739b027f92edf1bcb76ce4a3abd44a30cb5a0c4874d889d",
+    "graph/report_01_category.png": "cf30282354528ce3e1fcfe59ba54a663bd0333dd792eda6e62b78869af0901d1",
+    "graph/report_02_duration.png": "89d7991fbcf8ee5996bc6526baaea25f56397b1d827e8aa00d2f4a1977640837",
+    "graph/report_03_month.png": "fa53a2b57d14d6d62d1fab9ea4883f07d042bb61751074895c5d904204b22387",
+    "reports/DATA3125_Kickstarter_Final_Report.docx": "cb20fa4828f2d29f1d873394468f9de70605bc8246cab2555048de91dfb741ec",
+    "reports/DATA3125_Kickstarter_Final_Report.pdf": "62b7c4379a2394dc4ada90e2ad7e7f6614a874c6f178292fd5112b848db62bb2",
+    "data/raw_snapshot_example_2026_01.csv": "ba222eb46b5d12a8effd1ca4035bb539d89f19a59bbd9aa8242d83e772ecb6da"
   }
 }
